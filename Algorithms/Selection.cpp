@@ -3,7 +3,8 @@
 #include <iostream>
 using namespace std;
 
-const int N = 10;
+const int N = 100;
+const int seed = 1;
 
 void Swap(int *A, int x, int y){
   int z = A[x];
@@ -28,17 +29,22 @@ void SelectionSort(int *A, int n){
 
 int main(){
   int A[N];
-
-  for(int i = 0; i < N; i++){
-    A[i] = N-i;
-    printf("A[%d] = %d\n", i, A[i]);
+  clock_t t;
+  clock_t total = 0;
+  for(int i = 0; i < 10; i++){
+    default_random_engine generator(seed);
+    uniform_int_distribution distribution(0,N);
+    for(int i = 0; i < N; i++){
+      A[i] = distribution(generator);
+      //printf("A[%d] = %d\n", i, A[i]);
+    }
+    t = clock();
+    SelectionSort(A, N);
+    t = clock()-t;
+    total += t;
+    //printf("It took %ld clicks (%f seconds)\n", t, ((float)t)/CLOCKS_PER_SEC);
   }
-
-  //Swap(A, 0, 5);
-  //printf("A[0], A[5] == %d, %d\n", A[0], A[5]);
-  SelectionSort(A, N);
-  for(int i = 0; i < N; i++){
-    printf("A[%d] == %d\n", i, A[i]);
-  }
+  printf("N == %d\n", N);
+  printf("total == %f seconds\n", ((float)total)/CLOCKS_PER_SEC);
   return 0;
 }
