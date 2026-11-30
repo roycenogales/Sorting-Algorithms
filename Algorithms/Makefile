@@ -18,6 +18,8 @@ Quick: Quick.cpp
 Selection: Selection.cpp
 	g++ Selection.cpp -o Selection
 
+all: Counting Heap Insertion Merge Quick Selection
+
 clean:
 	find . -type f -executable -exec rm '{}' \;
 	rm *~

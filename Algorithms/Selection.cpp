@@ -34,15 +34,13 @@ int main(){
   for(int i = 0; i < 10; i++){
     default_random_engine generator(seed);
     uniform_int_distribution distribution(0,N);
-    for(int i = 0; i < N; i++){
-      A[i] = distribution(generator);
-      //printf("A[%d] = %d\n", i, A[i]);
+    for(int j = 0; j < N; j++){
+      A[j] = distribution(generator);
     }
     t = clock();
     SelectionSort(A, N);
     t = clock()-t;
     total += t;
-    //printf("It took %ld clicks (%f seconds)\n", t, ((float)t)/CLOCKS_PER_SEC);
   }
   printf("N == %d\n", N);
   printf("total == %f seconds\n", ((float)total)/CLOCKS_PER_SEC);
