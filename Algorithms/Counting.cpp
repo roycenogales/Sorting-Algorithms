@@ -1,7 +1,6 @@
 #include <ctime>
 #include <random>
 #include <iostream>
-#include <unistd.h>
 using namespace std;
 
 const int N = 100;
