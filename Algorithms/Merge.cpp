@@ -3,7 +3,7 @@
 #include <iostream>
 using namespace std;
 
-const int N = 100;
+//const int N = 100;
 const int seed = 1;
 
 void Swap(int *A, int x, int y){
@@ -59,7 +59,8 @@ void MergeSort(int *A, int left, int right){
   Merge(A, left, mid, right);
 }
 
-int main(){
+int main(int argc, char *argv[]){
+  int N = stoi(argv[1]);
   int A[N];
   clock_t t;
   clock_t total = 0;
@@ -74,7 +75,6 @@ int main(){
     t = clock()-t;
     total += t;
   }
-  printf("N == %d\n", N);
-  printf("total == %f seconds\n", ((float)total)/CLOCKS_PER_SEC);
+  printf("%f,", ((float)total)/CLOCKS_PER_SEC);
   return 0;
 }
