@@ -38,7 +38,6 @@ void HeapSort(int *A, int n){
   
   for(int i = n-1; i > 0; i--){
     Swap(A, 0, i);
-
     Heapify(A, i, 0);
   }
   return;
