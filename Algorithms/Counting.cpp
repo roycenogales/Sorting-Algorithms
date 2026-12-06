@@ -53,9 +53,5 @@ int main(int argc, char *argv[]){
     total += t;
   }
   printf("%d,%f,", N, ((float)total)/CLOCKS_PER_SEC);
-  
-  
-  //printf("N == %d\n", N);
-  //printf("total == %f seconds\n", ((float)total)/CLOCKS_PER_SEC);
   return 0;
 }
