@@ -65,8 +65,9 @@ int main(int argc, char *argv[]){
   clock_t t;
   clock_t total = 0;
   for(int i = 0; i < 10; i++){
-    default_random_engine generator(seed);
+    default_random_engine generator(seed+i);
     uniform_int_distribution distribution(0,N);
+    distribution(generator);//without this line A[0] is 0 for some reason.
     for(int j = 0; j < N; j++){
       A[j] = distribution(generator);
     }
