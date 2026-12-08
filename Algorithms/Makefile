@@ -25,7 +25,7 @@ clean:
 	rm *~
 
 run: Counting Heap Insertion Merge Quick Selection
-	for N in 5000 10000 15000 20000 25000 30000 35000 40000 45000 50000 ; do \
+	for N in 100 200 400 800 1600 3200 6400 12800 25600 51200; do \
 	echo $$N ;\
 	./Counting $$N >>output.csv ;\
 	./Heap $$N >>output.csv ;\
@@ -33,6 +33,7 @@ run: Counting Heap Insertion Merge Quick Selection
 	./Merge $$N >>output.csv ;\
 	./Quick $$N >>output.csv ;\
 	./Selection $$N >>output.csv ;\
+	echo $$N is done ;\
 	done
 
 test:
