@@ -70,7 +70,7 @@
 
    3. ## Insertion Sort {#insertion-sort}
 
-      1. The way this algorithm works is by starting at the first element and swapping backwards until it finds an element that is smaller than it. This happens for each element until the array is sorted.
+      The way this algorithm works is by starting at the first element and swapping backwards until it finds an element that is smaller than it. This happens for each element until the array is sorted.
 
    4. ## Merge Sort {#merge-sort}
 
